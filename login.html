@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motivate — Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-soft">
+  <main class="center-screen card-hero">
+    <div class="hero-left">
+      <h1 class="brand">Motivate</h1>
+      <p class="lead">Daily sparks of motivation — upload, browse, watch.</p>
+      <div class="login-panel">
+        <form id="loginForm" class="form-compact">
+          <label>Username</label>
+          <input id="username" type="text" placeholder="Enter username" required />
+          <label>Password</label>
+          <input id="password" type="password" placeholder="Enter password" required />
+          <div class="row">
+            <button class="btn-primary" type="submit">Sign in</button>
+            <a class="btn-link" href="gallery.html">Continue as guest</a>
+          </div>
+        </form>
+        <p class="muted small">This is a demo. Any credentials work.</p>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="card-quote">
+        <h2>"Small steps — huge changes."</h2>
+        <p>Turn your inspiration into action. Upload your favourite motivational videos and build a personal library.</p>
+        <a class="btn-secondary" href="gallery.html">Browse videos</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const u = document.getElementById('username').value || 'Guest';
+      localStorage.setItem('motivate_user', u);
+      location.href = 'gallery.html';
+    });
+  </script>
+</body>
+</html>

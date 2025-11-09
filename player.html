@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motivate — Player</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .fallback {
+      max-width:1100px;
+      margin:18px auto;
+      padding:12px 18px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.95);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      font-size:15px;
+      box-shadow:0 8px 24px rgba(40,40,40,0.04);
+    }
+    .open-yt { background:linear-gradient(135deg,var(--btn),var(--btn-2)); border:none; padding:10px 14px; border-radius:10px; color:var(--text); cursor:pointer; font-weight:700; }
+    .error-msg { color:#b74f4f; font-weight:600; margin-top:8px; }
+    /* small debug block styling (will show embed URL when debugging) */
+    .dbg-url{max-width:1100px;margin:10px auto;padding:8px 12px;color:var(--muted);font-size:13px;word-break:break-all}
+  </style>
+</head>
+<body class="bg-soft">
+  <header class="player-top">
+    <a class="brand-link" href="gallery.html">← Back to gallery</a>
+    <div id="playerTitle" class="player-title"></div>
+  </header>
+
+  <main class="player-main">
+    <div id="dbgTop" class="dbg-url" style="display:none"></div>
+
+    <div class="video-wrap">
+      <iframe id="ytFrame"
+        src=""
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div id="metaArea" class="meta"></div>
+
+    <div id="fallback" class="fallback" style="display:none;">
+      <div>
+        <div class="muted">Agar iframe play nahi hota to YouTube par khol kar dekhein.</div>
+        <div id="fallbackDetail" class="error-msg" style="display:none"></div>
+      </div>
+      <div>
+        <button id="openYT" class="open-yt">Open on YouTube</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

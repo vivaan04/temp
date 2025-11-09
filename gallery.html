@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motivate — Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-soft">
+  <header class="topbar">
+    <div class="top-left">
+      <a class="brand-link" href="login.html">Motivate</a>
+      <input id="searchBox" class="search" placeholder="Search videos by title..." />
+    </div>
+    <div class="top-right">
+      <span id="userBadge" class="user-badge"></span>
+      <button id="logoutBtn" class="btn-ghost">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="upload-card">
+      <h3>Add a motivational video</h3>
+      <form id="uploadForm" class="form-compact">
+        <input id="videoTitle" placeholder="Video title" required />
+        <input id="videoUrl" placeholder="YouTube URL or ID" required />
+        <div class="row">
+          <button class="btn-primary" type="submit">Add video</button>
+          <button type="button" id="clearAll" class="btn-ghost">Clear all</button>
+        </div>
+      </form>
+      <p class="muted small">Tip: paste the full YouTube URL or just the 11-character ID (e.g. dQw4w9WgXcQ).</p>
+    </section>
+
+    <section id="gallery" class="grid"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
